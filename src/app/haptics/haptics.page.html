@@ -1,0 +1,46 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Push-Up Counter</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-button routerLink="/home">Camera</ion-button>
+  <ion-button routerLink="/haptics">Haptics</ion-button>
+
+  <br><br>
+  <!-- Push-Up Counter -->
+  <div class="ion-text-center ion-padding">
+    <!-- Count Display -->
+    <div class="count-section">
+      <h1>{{ pushUpCount }}</h1>
+      <p>Push-ups completed</p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-section">
+      <ion-button 
+        expand="block" 
+        size="large" 
+        (click)="addPushUp()">
+        Add Push-Up
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        size="default" 
+        color="medium"
+        fill="outline"
+        (click)="resetCounter()"
+        [disabled]="pushUpCount === 0">
+        Reset Counter
+      </ion-button>
+    </div>
+
+    <!-- Simple Stats -->
+    <div class="stats-section">
+      <p>Current Set: {{ pushUpCount % 10 || 0 }}/10</p>
+      <p>Total Sets: {{ Math.floor(pushUpCount / 10) }}</p>
+    </div>
+  </div>
+</ion-content>

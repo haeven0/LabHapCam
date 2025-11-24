@@ -10,4 +10,8 @@ export const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full',
   },
+  {
+    path: 'haptics',
+    loadComponent: () => import('./haptics/haptics.page').then( m => m.HapticsPage)
+  },
 ];
